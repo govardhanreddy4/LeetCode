@@ -6,17 +6,11 @@ class Solution:
                 s_map[s[i]]+=1
             else:
                 s_map[s[i]]=1  
+        
+        sorted_chars=sorted(s_map, key = lambda ch: s_map[ch],reverse=True)
         result=""
-        while s_map:
-            max_freq=0
-            max_char=""
-            for ch in s_map:
-                if s_map[ch]>max_freq:
-                    max_freq=s_map[ch]
-                    max_char=ch
-            result+=max_char*max_freq
-                
-            del s_map[max_char]
+        for ch in sorted_chars:
+            result+=ch*s_map[ch]
 
         return result
 
