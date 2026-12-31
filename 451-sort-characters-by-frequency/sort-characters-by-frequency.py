@@ -14,9 +14,8 @@ class Solution:
                 if s_map[ch]>max_freq:
                     max_freq=s_map[ch]
                     max_char=ch
-            while max_freq>0:
-                result+=max_char
-                max_freq-=1
+            result+=max_char*max_freq
+                
             del s_map[max_char]
 
         return result
